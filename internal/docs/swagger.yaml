@@ -1,0 +1,208 @@
+basePath: /api
+definitions:
+  dto.AppDTO:
+    type: object
+  dto.RefreshTokenDTO:
+    properties:
+      refresh_token:
+        type: string
+    type: object
+  shared.ServiceResponse:
+    properties:
+      code:
+        type: integer
+      data: {}
+      message:
+        type: string
+    type: object
+host: localhost:3000
+info:
+  contact: {}
+  description: App Directory servisi için API dokümantasyonu
+  title: App Directory API
+  version: "1.0"
+paths:
+  /apps:
+    get:
+      description: Sistemde kayıtlı tüm uygulamaları döner
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+      summary: Tüm uygulamaları getir
+      tags:
+      - apps
+    post:
+      consumes:
+      - application/json
+      description: Sisteme yeni bir uygulama kaydeder
+      parameters:
+      - description: Yeni uygulama bilgileri
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.AppDTO'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+      summary: Yeni uygulama ekle
+      tags:
+      - apps
+    put:
+      consumes:
+      - application/json
+      description: Sistemdeki bir uygulamayı günceller
+      parameters:
+      - description: Yeni uygulama bilgileri
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.AppDTO'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+      summary: Uygulama güncelle
+      tags:
+      - apps
+  /apps/{name}:
+    delete:
+      description: Verilen isimdeki uygulamayı siler
+      parameters:
+      - description: Uygulama adı
+        in: query
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+      summary: Uygulama silme
+      tags:
+      - apps
+  /apps/search:
+    get:
+      description: Verilen isim query parametresine göre uygulama(lar)ı döner
+      parameters:
+      - description: Uygulama adı
+        in: query
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+      summary: İsme göre uygulama ara
+      tags:
+      - apps
+  /auth/logout:
+    post:
+      consumes:
+      - application/json
+      description: Refresh token kullanarak oturumu sonlandırır
+      parameters:
+      - description: Logout Token
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.RefreshTokenDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+      summary: Kullanıcı çıkışı
+      tags:
+      - auth
+  /auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: Refresh token kullanarak yeni bir access token üretir
+      parameters:
+      - description: Refresh Token
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.RefreshTokenDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/shared.ServiceResponse'
+      summary: Yeni access token üret
+      tags:
+      - auth
+schemes:
+- http
+swagger: "2.0"
